@@ -7,6 +7,7 @@ device 33, subdevice 160, system code 38. Function numbers are from irdb
 
 from enum import IntEnum
 
+from ...commands import Command
 from ...commands.nokia32 import Nokia32Command
 
 DEVICE = 33
@@ -52,6 +53,14 @@ class FoxtelStbCode(IntEnum):
     BOX_OFFICE = 213
     PLANNER = 244
     ACTIVE = 253
+
+    def to_command(self, *, toggle: int = 0) -> Command:
+        """Build a Nokia32 command for this Foxtel iQ code.
+
+        Nokia32 has no distinct repeat frame, so unlike codebooks built on
+        protocols that do, this takes no ``repeat_count``.
+        """
+        return make_foxtel_stb_command(self, toggle=toggle)
 
 
 def make_foxtel_stb_command(
